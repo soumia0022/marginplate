@@ -87,3 +87,12 @@ test('other paths fall through to static assets', async () => {
   const res = await worker.fetch(new Request('https://marginplate.example/guides/'), ENV);
   assert.equal(await res.text(), 'asset');
 });
+
+test('Google verification file is served at its exact .html name via the assets', async () => {
+  let asked = null;
+  const env = { ASSETS: { fetch: async (req) => { asked = new URL(req.url).pathname; return new Response('google-site-verification: googlea6cb47d43dd5faad.html'); } } };
+  const res = await worker.fetch(new Request('https://example.com/googlea6cb47d43dd5faad.html'), env);
+  assert.equal(res.status, 200);
+  assert.equal(asked, '/googlea6cb47d43dd5faad');
+  assert.equal(await res.text(), 'google-site-verification: googlea6cb47d43dd5faad.html');
+});
