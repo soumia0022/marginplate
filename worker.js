@@ -108,9 +108,19 @@ async function handleContact(request, env) {
   return json({ ok: true });
 }
 
+// Google Search Console verification file (public/googlea6cb47d43dd5faad.html). Static assets would
+// redirect *.html to the extensionless URL, and Google wants the file at its exact name with a 200,
+// so the Worker serves it directly from the assets under the extensionless path.
+const GOOGLE_VERIFY = '/googlea6cb47d43dd5faad.html';
+
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
+    if (pathname === GOOGLE_VERIFY) {
+      url.pathname = GOOGLE_VERIFY.slice(0, -'.html'.length);
+      return env.ASSETS.fetch(new Request(url, request));
+    }
     if (pathname === '/api/contact-config') return json({ siteKey: env.TURNSTILE_SITE_KEY || null });
     if (pathname === '/api/contact') return handleContact(request, env);
     if (pathname.startsWith('/api/')) return json({ ok: false, error: 'Not found.' }, 404);
