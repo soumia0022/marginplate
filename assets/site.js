@@ -4,7 +4,7 @@
    To switch it on, paste the site token from Cloudflare (Analytics & Logs > Web Analytics) below.
    The token is public by design: it only lets a page send page-view counts. It is not a secret. */
 (function(){
-  var CF_ANALYTICS_TOKEN = ''; // e.g. '0123456789abcdef0123456789abcdef'
+  var CF_ANALYTICS_TOKEN = '6ce02e8a0951406291e232451dcbbf4e';
   var KEY = 'marginplate-privacy-choice'; // 'yes' | 'no'
   var get = function(){ try { return localStorage.getItem(KEY); } catch(e) { return null; } };
   var set = function(v){ try { localStorage.setItem(KEY, v); } catch(e) {} };
