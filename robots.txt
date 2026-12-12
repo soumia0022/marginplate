@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marginplate.marginplate.workers.dev/sitemap.xml
