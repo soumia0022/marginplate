@@ -38,3 +38,23 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .legal h2{font-size:22px;margin:36px 0 8px}
 .legal .fill{background:#fff3c4;color:#5a4300;padding:0 4px;border-radius:4px;font-weight:600}
 .legal .meta{color:var(--mute);font-size:15px}
+/* contact form */
+.cform{display:grid;gap:18px;margin:8px 0 0;max-width:600px}
+.cf-field{display:grid;gap:6px}
+.cf-field label{font-weight:600;font-size:16px}
+.cf-field label span{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
+.cform input,.cform textarea{font:16px/1.5 Inter,system-ui,sans-serif;padding:11px 12px;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.cform textarea{resize:vertical;min-height:150px}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.cform [aria-invalid=true]{border-color:var(--loss);box-shadow:0 0 0 1px var(--loss)}
+.cf-err{margin:0;color:var(--loss);font-size:14px;font-weight:600}.cf-err:empty{display:none}
+.cf-hint{margin:0;color:var(--mute);font-size:13px;text-align:right}
+.cf-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.cf-turnstile{min-height:65px}
+.cf-send{justify-self:start;font:600 16px Inter,sans-serif;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--acc);color:var(--bg);cursor:pointer}
+.cf-send:disabled{opacity:.6;cursor:default}
+.cf-send:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cf-small{font-size:14px;color:var(--mute);margin:0}
+.cf-done{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:20px 22px;max-width:600px}
+.cf-done h2{margin:0 0 6px;font-size:22px}.cf-done p{margin:0}
+@media(max-width:600px){.cf-send{justify-self:stretch}}

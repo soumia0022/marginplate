@@ -6,3 +6,6 @@ CNAME
 .nojekyll
 node_modules
 .wrangler
+worker.js
+worker.test.mjs
+package.json
