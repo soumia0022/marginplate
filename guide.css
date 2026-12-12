@@ -10,11 +10,7 @@ a{color:var(--acc);text-underline-offset:2px}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:760px;margin:0 auto}
 .wide{max-width:1240px;margin:0 auto}
-.top{background:var(--band);color:#fff;padding-top:18px;padding-bottom:40px}
-.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;font-size:15px;margin-bottom:36px}
-.nav a{color:#fff;text-decoration:none}.nav a:hover{text-decoration:underline}
-.brand{font:700 18px "Inter Tight",sans-serif}
-.nav .go{background:var(--lime);color:#00463c;font-weight:600;padding:8px 14px;border-radius:8px}
+.top{background:var(--band);color:#fff;padding-top:clamp(32px,5vw,56px);padding-bottom:40px}
 .crumb{font-size:14px;color:#cfe3dc;margin:0 0 10px}.crumb a{color:#cfe3dc}
 h1{font-size:clamp(30px,4.4vw,46px)}
 .lede{margin:14px 0 0;color:#cfe3dc;font-size:19px}
@@ -35,5 +31,3 @@ tfoot td{font-weight:700;border-bottom:0}
 .cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin:24px 0}
 .cards li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
 .cards a{font:700 19px "Inter Tight",sans-serif;text-decoration:none}.cards p{margin:6px 0 0;color:var(--mute);font-size:15px}
-footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:14px;color:var(--mute)}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
