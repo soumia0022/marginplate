@@ -2,8 +2,11 @@
   "name": "marginplate",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  // The site is a Next.js static export: `npm run build` writes plain HTML, CSS and JS to ./out.
+  // Wrangler runs this before deploy, version upload and preview, so Cloudflare builds need no extra setup.
+  "build": { "command": "npm run build" },
   "assets": {
-    "directory": ".",
+    "directory": "./out",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
