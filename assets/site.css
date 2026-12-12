@@ -58,3 +58,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cf-done{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:20px 22px;max-width:600px}
 .cf-done h2{margin:0 0 6px;font-size:22px}.cf-done p{margin:0}
 @media(max-width:600px){.cf-send{justify-self:stretch}}
+/* Lenis smooth scrolling (from lenis/dist/lenis.css) */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
