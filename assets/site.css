@@ -63,3 +63,9 @@ html.lenis,html.lenis body{height:auto}
 .lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
 .lenis [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-smooth iframe{pointer-events:none}
+/* light/dark theme: pages use light-dark() colours, so forcing color-scheme switches everything */
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.themebtn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#e6f5c8;cursor:pointer;padding:0;flex:none}
+.themebtn:hover{background:rgba(255,255,255,.1);color:#fff}
+.themebtn:focus-visible{outline:2px solid #e6f5c8;outline-offset:2px}
+@media(max-width:380px){.themebtn{width:36px;height:36px}.sitehead nav a.go{padding:8px 11px;font-size:14px}.sitehead .in{gap:8px}.logo{gap:8px}}
